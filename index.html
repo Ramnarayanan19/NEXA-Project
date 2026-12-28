@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nexa — thoughtful digital experiences for ambitious brands.">
+  <title>Nexa — Digital Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="container">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="logo" href="#" aria-label="Nexa home">nexa<span class="logo-dot">.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="nav-cta" href="#contact">Start a project <span class="arrow">↗</span></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+        <span>Menu</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container hero" id="about">
+      <div class="hero-copy">
+        <div class="eyebrow">Independent creative studio</div>
+        <h1>Ideas that <em>move</em> people.</h1>
+        <p class="hero-description">We build bold brands and digital experiences that turn ambitious ideas into meaningful connections.</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#work">Explore our work <span class="arrow">→</span></a>
+          <a class="secondary-btn" href="#services">What we do <span class="arrow">↓</span></a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Abstract green design">
+        <div class="orb"></div>
+        <div class="art-card">
+          <div class="art-card-top">
+            <span>Projects delivered</span>
+            <span>2026</span>
+          </div>
+          <div class="art-card-number">48<span>+</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" id="work">
+      <div class="container trust-inner">
+        <p class="trust-label">Trusted by<br>forward thinkers</p>
+        <div class="brand">Northstar</div>
+        <div class="brand">Aurelia</div>
+        <div class="brand">MONO</div>
+        <div class="brand">Vantage</div>
+      </div>
+    </section>
+
+    <section class="container services" id="services">
+      <div class="section-heading">
+        <h2>Made for what’s next.</h2>
+        <p>From first thought to final launch, we connect strategy, design and technology.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card">
+          <span class="service-number">01</span>
+          <h3>Brand strategy</h3>
+          <p>Positioning, identity systems and clear stories that make brands impossible to ignore.</p>
+        </article>
+        <article class="service-card">
+          <span class="service-number">02</span>
+          <h3>Digital experiences</h3>
+          <p>Useful, memorable websites and products designed around real people and real needs.</p>
+        </article>
+        <article class="service-card">
+          <span class="service-number">03</span>
+          <h3>Creative technology</h3>
+          <p>Interactive builds and smart tools that bring ambitious ideas to life at every scale.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container footer-inner">
+      <h2>Let’s make something great.</h2>
+      <a class="footer-btn" href="mailto:hello@nexa.studio">Say hello <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      menuBtn.querySelector("span").textContent = isOpen ? "Close" : "Menu";
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.querySelector("span").textContent = "Menu";
+      });
+    });
+  </script>
+</body>
+</html>
